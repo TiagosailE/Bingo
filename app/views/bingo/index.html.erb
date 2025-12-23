@@ -1,0 +1,91 @@
+<div class="fixed inset-0 w-screen h-screen bg-gradient-to-br from-red-900 via-green-900 to-red-800 flex flex-col overflow-hidden">
+  <div class="snow"></div>
+  <div class="snow"></div>
+  <div class="snow"></div>
+  <div class="snow"></div>
+  <div class="snow"></div>
+
+  <div class="text-center py-6 z-10">
+    <h1 class="text-7xl font-black text-white drop-shadow-2xl tracking-wider christmas-title">
+      <i class="fas fa-gifts mr-4 text-red-400"></i>
+      BINGO DE NATAL ELIAS
+      <i class="fas fa-gifts ml-4 text-red-400"></i>
+    </h1>
+    <div class="flex items-center justify-center gap-6 text-2xl text-yellow-300 mt-2">
+      <i class="fas fa-snowflake animate-spin-slow"></i>
+      <i class="fas fa-candy-cane"></i>
+      <i class="fas fa-star"></i>
+      <i class="fas fa-holly-berry"></i>
+      <i class="fas fa-star"></i>
+      <i class="fas fa-candy-cane"></i>
+      <i class="fas fa-snowflake animate-spin-slow"></i>
+    </div>
+  </div>
+
+  <div class="flex-1 flex items-center justify-center gap-16 px-12 z-10">
+    <div class="flex flex-col items-center">
+      <div class="relative mb-8">
+        <div id="circulo" class="w-[500px] h-[500px] rounded-full bg-gradient-to-br from-red-500 via-green-500 to-yellow-400 shadow-2xl flex items-center justify-center relative overflow-hidden border-[12px] border-yellow-300 christmas-circle">
+          <div class="absolute inset-0 bg-gradient-to-br from-white/20 to-transparent"></div>
+          <div id="numeros-container" class="absolute inset-0 flex items-center justify-center z-10">
+            <span id="numero-display" class="text-[200px] font-black text-white drop-shadow-2xl transition-all duration-100">
+              ?
+            </span>
+          </div>
+          <div class="absolute top-6 left-6">
+            <i class="fas fa-star text-yellow-200 text-4xl animate-pulse"></i>
+          </div>
+          <div class="absolute top-6 right-6">
+            <i class="fas fa-star text-yellow-200 text-4xl animate-pulse"></i>
+          </div>
+          <div class="absolute bottom-6 left-6">
+            <i class="fas fa-star text-yellow-200 text-4xl animate-pulse"></i>
+          </div>
+          <div class="absolute bottom-6 right-6">
+            <i class="fas fa-star text-yellow-200 text-4xl animate-pulse"></i>
+          </div>
+        </div>
+        
+        <div class="absolute -inset-6 rounded-full bg-gradient-to-r from-red-400 via-green-400 to-red-400 opacity-30 blur-2xl animate-pulse -z-10"></div>
+      </div>
+
+      <button id="btn-sortear" class="px-16 py-6 bg-gradient-to-r from-red-600 to-green-600 hover:from-red-700 hover:to-green-700 text-white text-3xl font-black rounded-full shadow-2xl transform transition-all duration-200 hover:scale-110 active:scale-95 border-4 border-yellow-300">
+        <i class="fas fa-dice mr-3"></i>SORTEAR NÚMERO
+      </button>
+
+      <div id="ultimo-numero" class="mt-6 text-white text-2xl opacity-0 transition-opacity duration-500 bg-gradient-to-r from-red-800/80 to-orange-800/80 backdrop-blur-sm px-10 py-5 rounded-2xl border-3 border-yellow-400 shadow-xl">
+        <i class="fas fa-history mr-3 text-yellow-300"></i>
+        Último número: <span id="ultimo-valor" class="font-black text-yellow-300 text-5xl ml-2">-</span>
+      </div>
+    </div>
+
+    <div class="flex flex-col gap-6">
+      <div class="bg-gradient-to-br from-green-800/90 to-green-900/90 backdrop-blur-sm p-8 rounded-3xl border-4 border-yellow-400 shadow-2xl w-[450px]">
+        <h2 class="text-3xl font-black text-yellow-300 mb-6 text-center flex items-center justify-center gap-3">
+          <i class="fas fa-list-ol"></i>
+          NÚMEROS SORTEADOS
+        </h2>
+        <div id="historico" class="grid grid-cols-6 gap-4 max-h-[450px] overflow-y-auto scrollbar-thin scrollbar-thumb-red-600 scrollbar-track-green-900 p-2">
+        </div>
+      </div>
+
+      <div class="bg-gradient-to-r from-red-800/90 to-red-900/90 backdrop-blur-sm p-6 rounded-3xl border-4 border-yellow-400 shadow-2xl">
+        <div class="flex items-center justify-between text-white text-2xl">
+          <div class="flex items-center gap-3">
+            <i class="fas fa-sort-numeric-up text-yellow-300 text-3xl"></i>
+            <span class="font-bold">Total Sorteados:</span>
+          </div>
+          <span id="total-sorteados" class="text-5xl font-black text-yellow-300">0</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="text-center py-4 text-white/70 text-lg flex items-center justify-center gap-2 z-10">
+    <i class="fas fa-copyright"></i>
+    <span>2024 Bingo de Natal Elias - Feliz Natal!</span>
+    <i class="fas fa-tree-christmas text-green-400"></i>
+  </div>
+</div>
+
+<%= javascript_include_tag "bingo", "data-turbo-track": "reload", defer: true %>

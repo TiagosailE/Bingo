@@ -1,0 +1,183 @@
+@keyframes girar-numeros {
+  0% {
+    transform: scale(0.8) rotateY(0deg);
+    opacity: 0.5;
+  }
+  50% {
+    transform: scale(1.2) rotateY(180deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0.8) rotateY(360deg);
+    opacity: 0.5;
+  }
+}
+
+@keyframes pulsar {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.15);
+  }
+}
+
+@keyframes snow-fall {
+  0% {
+    top: -10%;
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    top: 100%;
+    opacity: 0;
+  }
+}
+
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes aparecer {
+  0% {
+    transform: scale(0) rotate(0deg);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.2) rotate(180deg);
+  }
+  100% {
+    transform: scale(1) rotate(360deg);
+    opacity: 1;
+  }
+}
+
+.girando {
+  animation: girar-numeros 0.1s linear infinite;
+}
+
+.numero-final {
+  animation: pulsar 0.5s ease-in-out 3;
+}
+
+.animate-spin-slow {
+  animation: spin-slow 4s linear infinite;
+}
+
+.snow {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: white;
+  border-radius: 50%;
+  animation: snow-fall linear infinite;
+  opacity: 0.8;
+}
+
+.snow:nth-child(1) {
+  left: 10%;
+  animation-duration: 8s;
+  animation-delay: 0s;
+}
+
+.snow:nth-child(2) {
+  left: 30%;
+  animation-duration: 12s;
+  animation-delay: 2s;
+  width: 8px;
+  height: 8px;
+}
+
+.snow:nth-child(3) {
+  left: 50%;
+  animation-duration: 10s;
+  animation-delay: 4s;
+}
+
+.snow:nth-child(4) {
+  left: 70%;
+  animation-duration: 14s;
+  animation-delay: 1s;
+  width: 12px;
+  height: 12px;
+}
+
+.snow:nth-child(5) {
+  left: 90%;
+  animation-duration: 9s;
+  animation-delay: 3s;
+}
+
+.christmas-title {
+  text-shadow: 4px 4px 8px rgba(0, 0, 0, 0.5),
+               0 0 20px rgba(255, 215, 0, 0.5);
+}
+
+.christmas-circle {
+  box-shadow: 0 0 60px rgba(255, 215, 0, 0.4),
+              0 0 100px rgba(255, 0, 0, 0.3),
+              inset 0 0 60px rgba(255, 255, 255, 0.1);
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  width: 10px;
+}
+
+.scrollbar-thumb-red-600::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #dc2626, #991b1b);
+  border-radius: 10px;
+}
+
+.scrollbar-track-green-900::-webkit-scrollbar-track {
+  background-color: #14532d;
+  border-radius: 10px;
+}
+
+.numero-historico {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 1.5rem;
+  background: linear-gradient(135deg, #dc2626, #15803d);
+  color: white;
+  border: 4px solid #fde047;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4),
+              0 0 20px rgba(253, 224, 71, 0.3);
+  transition: all 0.3s;
+  animation: aparecer 0.5s ease-out;
+  position: relative;
+}
+
+.numero-historico::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.numero-historico:hover {
+  transform: scale(1.15) rotate(5deg);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.5),
+              0 0 30px rgba(253, 224, 71, 0.5);
+}
+
+.numero-historico:hover::before {
+  opacity: 1;
+}
