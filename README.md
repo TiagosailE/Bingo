@@ -1,24 +1,43 @@
-# README
+# 🎄 Bingo de Natal Elias
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+Sistema de Bingo temático de Natal com design fullscreen e animações interativas.
 
-Things you may want to cover:
+![Ruby](https://img.shields.io/badge/Ruby-3.3.0-red?logo=ruby)
+![Rails](https://img.shields.io/badge/Rails-8.0.0-red?logo=rubyonrails)
+![TailwindCSS](https://img.shields.io/badge/TailwindCSS-3.0-blue?logo=tailwindcss)
 
-* Ruby version
+## 🚀 Instalação
 
-* System dependencies
+```bash
+git clone https://github.com/TiagosailE/Bingo.git
+cd Bingo
+bundle install
+rails db:create
+./bin/dev
+```
 
-* Configuration
+Acesse: `http://localhost:3000`
 
-* Database creation
+## 🛠️ Stack
 
-* Database initialization
+- Ruby 3.3.0
+- Rails 8.0.0
+- PostgreSQL
+- Tailwind CSS
+- Vanilla JavaScript
 
-* How to run the test suite
+##Estrutura Principal
 
-* Services (job queues, cache servers, search engines, etc.)
+```
+app/
+├── assets/stylesheets/bingo.css    # Animações customizadas
+├── javascript/bingo.js              # Lógica do sorteio
+├── controllers/bingo_controller.rb
+└── views/bingo/index.html.erb      # Interface principal
+```
 
-* Deployment instructions
-
-* ...
+```bash
+./bin/dev                    # Inicia Rails + Tailwind watch
+rails server                 # Apenas Rails
+rails tailwindcss:build      # Compila Tailwind
+```
