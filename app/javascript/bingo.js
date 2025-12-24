@@ -9,6 +9,8 @@ document.addEventListener('DOMContentLoaded', function() {
   
   let sorteando = false;
   let numerosSorteados = [];
+  
+  const somSorteio = new Audio('/sounds/bingo.wav');
 
   if (!btnSortear) return;
 
@@ -20,29 +22,41 @@ document.addEventListener('DOMContentLoaded', function() {
     btnSortear.innerHTML = '<i class="fas fa-spinner fa-spin mr-3"></i>SORTEANDO...';
     btnSortear.classList.add('opacity-50', 'cursor-not-allowed');
     
-    numeroDisplay.classList.add('girando');
-    
     let contador = 0;
     const intervalo = setInterval(() => {
-      const numeroAleatorio = Math.floor(Math.random() * 99) + 1;
-      numeroDisplay.textContent = numeroAleatorio;
+      numeroDisplay.classList.remove('girando-entrada');
+      numeroDisplay.classList.add('girando-saida');
+      
+      setTimeout(() => {
+        const numeroAleatorio = Math.floor(Math.random() * 99) + 1;
+        numeroDisplay.textContent = numeroAleatorio;
+        numeroDisplay.classList.remove('girando-saida');
+        numeroDisplay.classList.add('girando-entrada');
+      }, 75);
+      
       contador++;
       
-      if (contador > 30) {
+      if (contador > 20) {
         clearInterval(intervalo);
-        buscarNumeroFinal();
+        setTimeout(() => {
+          buscarNumeroFinal();
+        }, 150);
       }
-    }, 100);
+    }, 150);
   });
 
   function buscarNumeroFinal() {
     fetch('/bingo/sortear')
       .then(response => response.json())
       .then(data => {
-        numeroDisplay.classList.remove('girando');
+        numeroDisplay.classList.remove('girando-entrada', 'girando-saida');
         
         numeroDisplay.textContent = data.numero;
         numeroDisplay.classList.add('numero-final');
+        
+        somSorteio.currentTime = 0;
+        somSorteio.volume = 0.6;
+        somSorteio.play().catch(e => console.log('Erro ao tocar som do bingo:', e));
         
         ultimoValor.textContent = data.numero;
         ultimoNumeroDiv.classList.remove('opacity-0');
@@ -68,7 +82,7 @@ document.addEventListener('DOMContentLoaded', function() {
         btnSortear.disabled = false;
         btnSortear.innerHTML = '<i class="fas fa-dice mr-3"></i>SORTEAR NÚMERO';
         btnSortear.classList.remove('opacity-50', 'cursor-not-allowed');
-        numeroDisplay.classList.remove('girando');
+        numeroDisplay.classList.remove('girando-entrada', 'girando-saida');
       });
   }
 
